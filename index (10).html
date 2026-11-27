@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rise – A Parallax Climb</title>
+<meta name="description" content="Scroll from a sunset valley up through the clouds and into space.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html.lenis{height:auto}
+body{font:400 1.15rem/1.5 "Segoe UI",system-ui,sans-serif;color:#fff;overflow-x:hidden;background:#ff8a5c}
+#bg{position:fixed;inset:0;z-index:-1;background:#ff8a5c}
+section{position:relative;height:100vh;overflow:hidden}
+.clouds,.skyz{height:110vh}.space{height:130vh}
+.it,.layer{position:absolute;will-change:transform}
+.layer{left:0;width:100%}
+.layer svg{width:100%;height:100%;display:block}
+.glow{top:-20%;height:140%;background:radial-gradient(circle at 62% 52%,#fff1c2 0,#ffb27a 22%,transparent 60%)}
+.sun{left:55%;top:34%;width:16vmin;height:16vmin;border-radius:50%;background:#fff6d6;box-shadow:0 0 90px 40px #ffd9a0aa}
+.far{bottom:-8%;height:58%}.mid{bottom:-8%;height:44%}.near{bottom:-14%;height:30%}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-weight:800;line-height:1;text-shadow:0 4px 30px #0005}
+h1{position:absolute;left:0;right:0;top:0;height:100%;display:grid;place-items:center;font-size:clamp(4rem,19vw,15rem);letter-spacing:-.04em;color:#fff3e0}
+h2{font-size:clamp(2.2rem,6vw,4.6rem)}
+.tx{position:absolute;left:6vw;bottom:14vh;max-width:30ch;z-index:5}
+.tx p{margin-top:.8rem;text-shadow:0 2px 14px #0007}
+.cue{position:absolute;bottom:4vh;left:50%;margin-left:-.5rem;z-index:6;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(10px)}}
+.planet{left:58%;top:12%;width:40vmin;height:40vmin;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffb38a,#c4476b 55%,#3b1a4a)}
+.planet::after{content:"";position:absolute;inset:-6% -34%;border:7px solid #ffdcb488;border-radius:50%;transform:rotate(-18deg) scaleY(.22)}
+.rock{background:radial-gradient(circle at 35% 30%,#9d93ac,#4c4560);border-radius:42% 58% 50% 50%}
+.stars{left:0;width:100%;top:-60%;height:220%}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff}
+.btn{display:inline-block;margin-top:1.4rem;padding:.9rem 1.8rem;border:0;border-radius:999px;background:#ffd9a0;color:#1b1f4d;font:700 1rem "Segoe UI",sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #ffd9a066}
+.fin{text-align:center;display:grid;place-items:center;align-content:center}
+.fin .tx{position:relative;left:auto;bottom:auto;max-width:34ch}
+#alt{position:fixed;top:1rem;right:1rem;z-index:10;padding:.5rem .9rem;border-radius:8px;background:#05060fb3;font:700 .95rem "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="alt" aria-hidden="true">Altitude 0 m</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cloud" viewBox="0 0 200 100"><g fill="currentColor"><ellipse cx="60" cy="60" rx="50" ry="30"/><ellipse cx="110" cy="45" rx="45" ry="35"/><ellipse cx="150" cy="62" rx="40" ry="26"/><rect x="40" y="62" width="130" height="26" rx="13"/></g></symbol>
+  <symbol id="balloon" viewBox="0 0 100 160"><path d="M50 0C15 0 0 28 0 55c0 28 22 50 50 62 28-12 50-34 50-62C100 28 85 0 50 0Z" fill="currentColor"/><path d="M50 0C30 20 30 90 50 117 70 90 70 20 50 0Z" fill="#fff" opacity=".28"/><path d="M30 100 38 132M70 100 62 132" stroke="#4a2a12" stroke-width="2"/><rect x="38" y="132" width="24" height="18" rx="3" fill="#6b3f1d"/></symbol>
+</svg>
+
+<main>
+  <!-- 1. Valley -->
+  <section class="hero">
+    <div class="layer glow" data-speed=".2" aria-hidden="true"></div>
+    <div class="it sun" data-speed=".35" aria-hidden="true"></div>
+    <div class="layer far" data-speed=".5" aria-hidden="true"><svg viewBox="0 0 1000 300" preserveAspectRatio="none"><polygon points="0,300 0,170 150,70 300,160 450,50 620,150 800,60 1000,160 1000,300" fill="#a8648a"/></svg></div>
+    <div class="layer mid" data-speed=".75" aria-hidden="true"><svg viewBox="0 0 1000 300" preserveAspectRatio="none"><polygon points="0,300 0,150 200,60 380,140 560,40 760,130 1000,70 1000,300" fill="#6a4580"/></svg></div>
+    <h1 data-speed=".9">RISE</h1>
+    <div class="layer near" data-speed="1.35" aria-hidden="true"><svg viewBox="0 0 1000 300" preserveAspectRatio="none"><polygon points="0,300 0,120 250,40 500,130 750,30 1000,110 1000,300" fill="#2c2250"/></svg></div>
+    <p class="cue">Scroll to climb</p>
+  </section>
+
+  <!-- 2. Clouds -->
+  <section class="clouds">
+    <svg class="it" data-speed=".5" data-x="10" style="left:2%;top:8%;width:34vw;color:#fff;opacity:.55" viewBox="0 0 200 100" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="it" data-speed=".7" data-x="-14" style="left:60%;top:16%;width:30vw;color:#fff;opacity:.7" viewBox="0 0 200 100" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="it" data-speed="1.2" data-x="18" style="left:-6%;top:44%;width:42vw;color:#fff;opacity:.95" viewBox="0 0 200 100" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="it" data-speed="1.5" data-x="-22" style="left:54%;top:52%;width:50vw;color:#fff;opacity:1" viewBox="0 0 200 100" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="it" data-speed=".9" data-x="8" style="left:30%;top:70%;width:26vw;color:#fff;opacity:.85" viewBox="0 0 200 100" aria-hidden="true"><use href="#cloud"/></svg>
+    <div class="tx" data-speed=".92"><h2>Through the clouds</h2><p>Near clouds rush past, far ones barely move. That difference is what makes it feel deep.</p></div>
+  </section>
+
+  <!-- 3. Sky -->
+  <section class="skyz">
+    <svg class="it" data-speed=".6" data-rot="8" style="left:12%;top:24%;width:12vw;color:#ef476f" viewBox="0 0 100 160" aria-hidden="true"><use href="#balloon"/></svg>
+    <svg class="it" data-speed="1" data-rot="-6" style="left:68%;top:30%;width:17vw;color:#ffd166" viewBox="0 0 100 160" aria-hidden="true"><use href="#balloon"/></svg>
+    <svg class="it" data-speed="1.5" data-rot="10" style="left:40%;top:46%;width:24vw;color:#06d6a0" viewBox="0 0 100 160" aria-hidden="true"><use href="#balloon"/></svg>
+    <svg class="it" data-speed="1.25" data-x="20" style="left:-10%;top:72%;width:44vw;color:#fff;opacity:.9" viewBox="0 0 200 100" aria-hidden="true"><use href="#cloud"/></svg>
+    <div class="tx" data-speed=".92"><h2>Up with the balloons</h2><p>Three balloons, three speeds. The biggest one is closest to you, so it moves the most.</p></div>
+  </section>
+
+  <!-- 4. Space -->
+  <section class="space">
+    <div class="layer stars" id="s1" data-speed=".3" aria-hidden="true"></div>
+    <div class="layer stars" id="s2" data-speed=".55" aria-hidden="true"></div>
+    <div class="layer stars" id="s3" data-speed=".85" aria-hidden="true"></div>
+    <div class="it planet" data-speed=".4" data-rot="12" aria-hidden="true"></div>
+    <div class="it rock" data-speed="1.7" data-rot="60" style="left:12%;top:50%;width:10vmin;height:8vmin" aria-hidden="true"></div>
+    <div class="it rock" data-speed="1.3" data-rot="-80" style="left:78%;top:68%;width:6vmin;height:5vmin" aria-hidden="true"></div>
+    <div class="tx" data-speed=".92"><h2>Where the sky ends</h2><p>At 100,000 m you cross the edge of space. The planet is far, so it barely drifts.</p></div>
+  </section>
+
+  <!-- 5. Finish -->
+  <section class="fin">
+    <div class="tx"><h2>You made it.</h2><p>Every layer moved at its own speed to build that sense of depth.</p>
+      <button class="btn" id="top" type="button">Back to the valley</button></div>
+  </section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+gsap.registerPlugin(ScrollTrigger);
+
+/* Stars: three layers of random dots, each layer scrolls at its own speed */
+['#s1','#s2','#s3'].forEach((id,k)=>{
+  const n=innerWidth<700?30:55;let h='';
+  for(let i=0;i<n;i++){const s=1+k;h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${s+1}px;height:${s+1}px;opacity:${.4+Math.random()*.6}"></i>`}
+  $(id).innerHTML=h;
+});
+
+/* Smooth scrolling (Lenis) wired into ScrollTrigger */
+let lenis=null;
+if(!calm&&window.Lenis){
+  lenis=new Lenis();
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+}
+
+/* Parallax: data-speed (1 = normal, <1 = far and slow, >1 = near and fast),
+   data-x = sideways drift in vw, data-rot = rotation in degrees */
+if(!calm){
+  document.querySelectorAll('[data-speed],[data-x],[data-rot]').forEach(el=>{
+    const sp=parseFloat(el.dataset.speed||1),dx=parseFloat(el.dataset.x||0),rot=parseFloat(el.dataset.rot||0);
+    const sec=el.closest('section'),hero=sec.classList.contains('hero');
+    const dist=()=>hero?sec.offsetHeight:innerHeight+sec.offsetHeight;
+    gsap.fromTo(el,
+      {y:()=>hero?0:-(1-sp)*dist()/2,x:()=>-dx/2*innerWidth/100,rotation:-rot/2},
+      {y:()=>hero?(1-sp)*dist():(1-sp)*dist()/2,x:()=>dx/2*innerWidth/100,rotation:rot/2,ease:'none',
+       scrollTrigger:{trigger:sec,start:hero?'top top':'top bottom',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
+  });
+}
+
+/* Sky colour: sunset → day → dusk → space, scrubbed over the whole page */
+gsap.timeline({scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:true}})
+  .to('#bg',{backgroundColor:'#f6c58f',ease:'none'})
+  .to('#bg',{backgroundColor:'#6fb7ff',ease:'none'})
+  .to('#bg',{backgroundColor:'#3a6fd8',ease:'none'})
+  .to('#bg',{backgroundColor:'#1b1f4d',ease:'none'})
+  .to('#bg',{backgroundColor:'#05060f',ease:'none'});
+
+/* Altitude counter */
+const o={v:0};
+gsap.to(o,{v:100000,ease:'none',
+  scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:true},
+  onUpdate:()=>{$('#alt').textContent='Altitude '+Math.round(o.v).toLocaleString('en-IN')+' m'}});
+
+/* Back to top */
+$('#top').addEventListener('click',()=>lenis?lenis.scrollTo(0,{duration:2.5}):scrollTo({top:0,behavior:calm?'auto':'smooth'}));
+</script>
+</body>
+</html>
